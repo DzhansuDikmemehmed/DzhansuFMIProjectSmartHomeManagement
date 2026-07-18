@@ -24,10 +24,10 @@ public class GoogleOAuthService {
     private final JwtDecoder googleJwtDecoder;
     private final AuthenticationService authenticationService;
 
-    @Value("${GOOGLE_CLIENT_ID}")
+    @Value("${GOOGLE_CLIENT_ID:}")
     private String clientId;
 
-    @Value("${GOOGLE_CLIENT_SECRET}")
+    @Value("${GOOGLE_CLIENT_SECRET:}")
     private String clientSecret;
 
     @Value("${GOOGLE_REDIRECT_URI}")
