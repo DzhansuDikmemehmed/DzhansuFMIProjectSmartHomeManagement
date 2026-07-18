@@ -1,0 +1,55 @@
+<form [formGroup]="form">
+  <mat-form-field appearance="fill">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" style="color: white" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Manufacturer</mat-label>
+    <input matInput formControlName="manufacturer" style="color: white" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Status</mat-label>
+    <mat-select formControlName="deviceStatus" style="color: white">
+      @for (status of statuses; track status) {
+      <mat-option [value]="status">{{ status }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Location</mat-label>
+    <mat-select formControlName="locationId" style="color: white">
+      @for (loc of data.allLocations; track loc.locationId) {
+      <mat-option [value]="loc.locationId">{{ loc.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Groups</mat-label>
+    <mat-select formControlName="groupIds" multiple style="color: white">
+      @for (grp of data.allGroups; track grp.id) {
+      <mat-option [value]="grp.id">{{ grp.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Installation Date</mat-label>
+    <input
+      matInput
+      [matDatepicker]="picker"
+      formControlName="installationDate"
+      style="color: white"
+    />
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <div class="dialog-actions">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-button color="primary" type="button" (click)="save()">Save</button>
+  </div>
+</form>

@@ -1,0 +1,91 @@
+.device-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px #9AA0AC solid;
+  padding: 10px;
+}
+.device {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.device-details-header .right-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.all-devices-header .all-devices p {
+  color: #797979;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.status.active , .status.online{
+  color: #12B9A6; 
+  font-weight: bold;
+  background-color: #0F2A2F;
+}
+
+.status.inactive , .status.offline {
+  color: #F01C1C; 
+  font-weight: bold;
+  background-color: #271D26;
+}
+
+.status.maintenance {
+  color: #9AA0AC; 
+  font-weight: bold;
+  background-color: #233749;
+}
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.status.active .status-dot {
+  background-color: #12B9A6;
+}
+.status.online .status-dot {
+  background-color: #12B9A6;
+}
+.status.inactive .status-dot {
+  background-color: #F01C1C;
+}
+.status.offline .status-dot {
+  background-color: #F01C1C;
+}
+
+.status.maintenance .status-dot{
+    background-color: #9AA0AC;
+}
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.back-btn mat-icon {
+  font-size: 26px;
+  color: white;
+}
+
+.back-btn:hover mat-icon {
+  color: #bfbfbf;
+}

@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>Update Firmware</h2>
+
+<div mat-dialog-content>
+  <p>
+    Current firmware: <strong>{{ data.currentFirmware }}</strong>
+  </p>
+
+  <mat-form-field appearance="outline">
+    <mat-label>New firmware version</mat-label>
+    <input style="color: white" matInput #fwInput [value]="data.currentFirmware" />
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save(fwInput.value)">Save</button>
+</div>

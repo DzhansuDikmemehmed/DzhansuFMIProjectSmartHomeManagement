@@ -1,0 +1,12 @@
+<div class="all-devices-header">
+  <div class="all-devices">
+    <h2>All Devices</h2>
+    <p>Manage and monitor all your smart devices from one place...</p>
+  </div>
+  <div class="right-controls">
+    <button matButton routerLink="/api/devices/add-device" [disabled]="!authService.isAdmin()">
+      <mat-icon>add</mat-icon>
+      Add New Device
+    </button>
+  </div>
+</div>

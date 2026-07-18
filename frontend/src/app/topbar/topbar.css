@@ -1,0 +1,62 @@
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: #101922;
+  color: #9aa0ac;
+  border: #9aa0ac 1px solid;
+}
+
+.greetings h2 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.search {
+  flex: 1;
+  margin: 0 16px;
+  
+}
+
+.search-field {
+  width: 100%;
+}
+
+.mat-form-field {
+  width: 100%;
+}
+
+.mat-icon {
+  color: #9AA0AC;
+}
+
+.topbar-icons {
+  display: flex;
+  gap: 8px; 
+}
+
+.topbar-icons button {
+  border-radius: 4px; 
+  background-color: #233749; 
+  color: #F6F7F9; 
+  width: 40px;  
+  height: 40px;
+  min-width: 0;  
+}
+
+.topbar-icons button:hover {
+  background-color: #1380EF; 
+  color: #fff;                
+}
+
+.right-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+}
+
+
+
+
+

@@ -1,0 +1,19 @@
+<div class="home-header">
+  <div class="header-name">
+    <mat-icon>light</mat-icon>
+    <h2>Smart Home System</h2>
+  </div>
+  <div class="right-controls">
+    @if(!(isLoggedIn$ | async)) {
+    <button matButton routerLink="/auth/login">Login</button>
+    <button matButton routerLink="/auth/register">Sign Up</button>
+    } @else {
+    <button matButton (click)="logout()">Logout</button>
+    }
+  </div>
+</div>
+<app-home-hero></app-home-hero>
+<app-home-banner></app-home-banner>
+<footer>
+  <p>Smart Home System</p>
+</footer>

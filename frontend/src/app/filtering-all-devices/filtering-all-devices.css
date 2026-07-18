@@ -1,0 +1,43 @@
+.search-wrapper {
+    padding: 10px;
+  width: 100%;
+}
+
+.search-full {
+  width: 100%;
+}
+
+.search-wrapper mat-form-field {
+  width: 100%;
+}
+.search-full.mat-form-field .mat-input-element::placeholder {
+  color: #9AA0AC;
+  opacity: 1;
+}
+
+.filters-row {
+  display: flex;
+  align-items: center;
+  gap: 12px; 
+  margin-top: 16px;
+}
+
+.filters-row .device-type-select {
+  width: 200px; 
+}
+
+.clear-filters-btn {
+  background-color: #111A22;
+  color: #1380EF;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  height: 40px; 
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.clear-filters-btn:hover {
+  background-color: #1a2530; 
+}

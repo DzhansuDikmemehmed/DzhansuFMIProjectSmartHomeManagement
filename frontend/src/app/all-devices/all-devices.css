@@ -1,0 +1,56 @@
+.device-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  color: #ffffff; 
+}
+
+.device-icon {
+  color: #1380EF;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.status.active, .status.online {
+  color: #4caf50; 
+  font-weight: bold;
+}
+
+.status.inactive, .status.offline {
+  color: #f44336; 
+  font-weight: bold;
+}
+
+.status.maintenance{
+  color: #797979;
+  font-weight: bold;
+}
+
+.mat-mdc-header-row:hover {
+  background-color: #1a1f2b;
+  cursor: pointer;
+}
+
+.mat-mdc-row:hover{
+   background-color: #1a1f2b;
+  cursor: pointer; 
+}
+
+.mat-mdc-row{
+  background-color: #101922;
+  padding: 12px;
+  color: #ffffff;
+}
+
+.mat-mdc-header-row{
+    background-color: #233749;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 12px;
+}
+
+.mat-mdc-paginator  {
+  background-color: #101922;
+  color: #797979;
+}

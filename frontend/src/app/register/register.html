@@ -1,0 +1,124 @@
+<div class="register-page">
+  <div class="register-left">
+    <div class="home-header">
+      <div class="header-name">
+        <mat-icon>light</mat-icon>
+        <h2>Smart Home System</h2>
+      </div>
+    </div>
+    <h2>Create your account</h2>
+    <p>Manage your home devices, track usage, and automate your life in one place.</p>
+    <form [formGroup]="form">
+      <div class="form-row">
+        <mat-form-field appearance="fill">
+          <mat-label style="color: aliceblue">First Name</mat-label>
+          <input matInput style="color: aliceblue" formControlName="firstName" />
+          <mat-error>
+            {{ form.controls['firstName'].errors?.['required'] ? 'First name is required' : '' }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label style="color: aliceblue">Last Name</mat-label>
+          <input matInput style="color: aliceblue" formControlName="lastName" />
+          <mat-error>
+            {{ form.controls['lastName'].errors?.['required'] ? 'Last name is required' : ''}}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="fill">
+        <mat-label style="color: aliceblue">Email</mat-label>
+        <input matInput style="color: aliceblue" formControlName="email" />
+        <mat-error>
+          {{
+          form.controls['email'].errors?.['required']
+            ? 'Email is required'
+            : form.controls['email'].errors?.['email']
+              ? 'Invalid email format'
+              : ''
+          }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label style="color: aliceblue">Phone Number</mat-label>
+        <input matInput style="color: aliceblue" formControlName="phoneNumber" />
+        <mat-error>
+          {{
+    form.controls['phoneNumber'].errors?.['required']
+      ? 'Phone number is required'
+      : form.controls['phoneNumber'].errors?.['pattern']
+        ? 'Invalid phone number format'
+        : form.controls['phoneNumber'].errors?.['serverError']
+          ? form.controls['phoneNumber'].errors?.['serverError']
+          : ''
+          }}
+        </mat-error>
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="fill">
+          <mat-label style="color: aliceblue">Password</mat-label>
+          <input matInput style="color: aliceblue" type="password" formControlName="password" />
+          <mat-error>
+            {{
+    form.controls['password'].errors?.['required']
+      ? 'Password is required'
+      : form.controls['password'].errors?.['pattern']
+        ? 'Password must contain uppercase, lowercase, digit, special char and be 8+ chars'
+        : form.controls['password'].errors?.['serverError']
+          ? form.controls['password'].errors?.['serverError']
+          : ''
+            }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label style="color: aliceblue">Confirm Password</mat-label>
+          <input
+            matInput
+            style="color: aliceblue"
+            type="password"
+            formControlName="confirmPassword"
+          />
+          <mat-error>
+            {{
+    form.controls['confirmPassword'].errors?.['required']
+      ? 'Confirm Password is required'
+      : form.controls['confirmPassword'].errors?.['pattern']
+        ? 'Password must contain uppercase, lowercase, digit, special char and be 8+ chars'
+        : form.controls['confirmPassword'].errors?.['serverError']
+          ? form.controls['confirmPassword'].errors?.['serverError']
+          : ''
+            }}
+          </mat-error>
+          <mat-error>
+            {{
+    form.errors?.['passwordsMismatch']
+      ? 'Passwords do not match'
+      : ''
+            }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <mat-checkbox formControlName="terms" style="color: aliceblue">
+        I agree with the <a href="/terms" target="_blank">Terms</a> and
+        <a href="/privacy" target="_blank">Privacy Policy</a>
+      </mat-checkbox>
+      <mat-error>
+        {{form.controls['terms'].errors?.['required'] ? 'You must agree to the terms and privacy policy' : ''}}
+      </mat-error>
+      <div class="actions">
+        <button mat-button (click)="cancel()">Cancel</button>
+        <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="register()">
+          Register
+        </button>
+      </div>
+      <p class="login-link">Already have an account? <a href="/auth/login">Log in</a></p>
+    </form>
+  </div>
+
+  <div class="register-right">
+    <img src="assets/smart-home.jpg" alt="Smart Home" />
+  </div>
+</div>

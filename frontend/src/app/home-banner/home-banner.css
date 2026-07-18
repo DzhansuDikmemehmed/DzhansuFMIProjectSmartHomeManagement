@@ -1,0 +1,65 @@
+.features-section {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.features-section h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.features-section .subtitle {
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.feature-card {
+  border: 1px solid #d4d4d4;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  transition: 0.2s ease;
+  background-color: #ffffff;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.feature-icon {
+  color: #1380EF;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  margin: 10px 0;
+  font-size: 20px;
+}
+
+.feature-card p {
+  color: #666;
+}
+
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr; 
+    gap: 20px;
+  }
+
+  .feature-card h3 {
+    font-size: 18px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+  }
+}

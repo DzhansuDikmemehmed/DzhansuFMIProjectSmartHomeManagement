@@ -1,0 +1,31 @@
+@import "@angular/material/prebuilt-themes/azure-blue.css";
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;
+background-color: #101922; 
+color: #9aa0ac;}
+
+
+.mat-mdc-text-field-wrapper {
+  background-color: #233749 !important;
+  border-radius: 8px;
+}
+
+
+.mat-mdc-paginator .mat-mdc-icon-button {
+  background-color: #233749 !important;
+  color: #1380EF !important;
+  border-radius: 8px;
+}
+
+.mat-mdc-paginator .mat-mdc-icon-button .mat-mdc-paginator-icon {
+  fill: #1380EF !important;
+}
+
+.mat-mdc-paginator .mat-mdc-icon-button:hover {
+  background-color: #335067 !important;
+}
+.mat-mdc-select-panel .mat-mdc-option.mdc-list-item--selected {
+  color: white !important;
+  background-color: #1380EF !important;
+}

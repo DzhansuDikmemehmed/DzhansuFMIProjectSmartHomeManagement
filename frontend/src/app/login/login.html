@@ -1,0 +1,56 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="home-header">
+      <div class="header-name">
+        <mat-icon>light</mat-icon>
+        <h2>Smart Home System</h2>
+      </div>
+    </div>
+    <h2>Login to your account</h2>
+    <p>Manage your home devices, track usage, and automate your life in one place.</p>
+    <form [formGroup]="form">
+      <mat-form-field appearance="fill">
+        <mat-label style="color: aliceblue">Email</mat-label>
+        <input matInput style="color: aliceblue" type="email" formControlName="email" />
+        <mat-error>
+          {{form.controls['email'].errors?.['required'] ? 'Email is required' : 
+                form.controls['email'].errors?.['email'] ? 'Invalid email format' : ''}}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label style="color: aliceblue">Password</mat-label>
+        <input matInput style="color: aliceblue" type="password" formControlName="password" />
+        <mat-error>
+          {{ form.controls['password'].errors?.['required'] ? 'Password is required' : '' }}
+        </mat-error>
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          (click)="login()"
+          [disabled]="form.invalid"
+        >
+          Login
+        </button>
+      </div>
+      <div class="google-login">
+        <button mat-stroked-button type="button" (click)="loginWithGoogle()">
+          <img src="assets/google-icon-logo-svgrepo-com.svg" alt="Google" />
+          Continue with Google
+        </button>
+      </div>
+      <p class="forgot-password">
+        <a routerLink="/auth/forgot-password">Forgot password?</a>
+      </p>
+      <p class="login-link">Don't have an account? <a routerLink="/auth/register">Register</a></p>
+    </form>
+  </div>
+
+  <div class="login-right">
+    <img src="assets/smart-home.jpg" alt="Smart Home" />
+  </div>
+</div>

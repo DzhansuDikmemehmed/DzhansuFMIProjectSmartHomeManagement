@@ -1,0 +1,43 @@
+<div class="sidebar">
+  <div class="sidebar-top">
+    <h1>Smart Home</h1>
+    <nav>
+      <button mat-button routerLink="/home">
+        <mat-icon>dashboard</mat-icon>
+        Home
+      </button>
+      <button matButton routerLink="/api/devices">
+        <mat-icon>devices</mat-icon>
+        Devices
+      </button>
+      <button matButton routerLink="">
+        <mat-icon>devices</mat-icon>
+        Device Groups
+      </button>
+      <button matButton routerLink="">
+        <mat-icon>show_chart</mat-icon>
+        Energy Usage
+      </button>
+    </nav>
+  </div>
+  <div class="sidebar-bottom">
+    <div class="user-info">
+      @if (currentUser$ | async ) {
+      <img [src]="(currentUser$ | async)?.avatarUrl" class="avatar" />
+      }
+      <div class="name-email">
+        @if(currentUser$ | async) {
+        <div class="name">
+          {{ (currentUser$ | async)?.firstName }} {{ (currentUser$ | async)?.lastName }}
+        </div>
+        <div class="email">{{ (currentUser$ | async)?.email }}</div>
+        }
+      </div>
+    </div>
+    <div class="auth-buttons">
+      @if(!(isLoggedIn$ | async)) { <button matButton routerLink="/auth/login">Login</button>
+      <button matButton routerLink="/auth/register">Get started</button> } @else {
+      <button matButton (click)="logout()">Logout</button> }
+    </div>
+  </div>
+</div>

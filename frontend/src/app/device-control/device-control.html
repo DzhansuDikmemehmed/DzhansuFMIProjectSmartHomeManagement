@@ -1,0 +1,42 @@
+<h4>Control</h4>
+<div class="control">
+  <mat-icon class="power-icon">power_settings_new</mat-icon>
+  @if(device) { @if(device.deviceStatus === 'ACTIVE' || device.deviceStatus === 'INACTIVE') {
+  <mat-slide-toggle
+    class="device-toggle"
+    [checked]="device.deviceStatus === 'ACTIVE'"
+    (change)="toggleDevice(device)"
+    [disabled]="!authService.isAdmin()"
+  >
+  </mat-slide-toggle>
+  } }
+</div>
+<div class="buttons">
+  <button
+    matButton
+    (click)="openUpdateDialog(device)"
+    class="action-btn"
+    [disabled]="!authService.isAdmin()"
+  >
+    <mat-icon>update</mat-icon>
+    Update Device
+  </button>
+  <button
+    matButton
+    (click)="openFirmwareDialog()"
+    class="action-btn"
+    [disabled]="!authService.isAdmin()"
+  >
+    <mat-icon>update</mat-icon>
+    Update Firmware
+  </button>
+  <button
+    matButton
+    class="action-btn-delete"
+    (click)="onDelete(device.id)"
+    [disabled]="!authService.isAdmin()"
+  >
+    <mat-icon>delete</mat-icon>
+    Delete Device
+  </button>
+</div>

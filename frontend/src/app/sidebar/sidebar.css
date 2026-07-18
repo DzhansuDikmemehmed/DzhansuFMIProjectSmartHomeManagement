@@ -1,0 +1,83 @@
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background-color: #111a22;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  border-right: 1px solid #9aa0ac;
+  color: #9aa0ac;
+}
+
+.sidebar-top h1 {
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+nav button {
+  display: flex;
+  width: 100%;
+  margin-bottom: 8px;
+  text-align: left;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #111a22;
+  color: #9aa0ac;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+nav button:hover {
+  background-color: #102e4a;
+  color: #1380EF;
+}
+
+.sidebar-bottom {
+  margin-top: auto;  
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.name-email .name {
+  font-weight: bold;
+  color: #fff;
+}
+
+.name-email .email {
+  font-size: 0.8rem;
+  color: gray;
+}
+
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-buttons button {
+  background-color: #1380EF;
+  color: #fff;
+  border-radius: 6px;
+  padding: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.auth-buttons button:hover {
+  background-color: #0f65c0;
+}

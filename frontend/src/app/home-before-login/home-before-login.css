@@ -1,0 +1,60 @@
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.home-header .header-name {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+}
+
+.home-header .header-name h2 {
+  margin: 0;
+  color: white;
+}
+
+.home-header .right-controls {
+  display: flex;
+  gap: 10px;
+}
+footer{
+  width: 100%;
+  padding: 10px 0;
+  text-align: center;
+  background-color: #111A22;
+  color: #555;
+  border-top: 1px solid #d5d5d5;
+  margin-top: 40px;
+  font-size: 14px;
+  color: #9AA0AC;
+}
+.home-header .right-controls button {
+  background-color: #1380EF;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.home-header mat-icon { color: #1380EF; }
+@media (max-width: 768px) {
+  .home-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .home-header .right-controls {
+    width: 100%;
+    justify-content: flex-start; /* или center ако искаш */
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .home-header .header-name h2 {
+    font-size: 20px;
+  }
+}

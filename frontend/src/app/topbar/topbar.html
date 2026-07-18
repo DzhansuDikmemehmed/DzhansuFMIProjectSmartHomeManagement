@@ -1,0 +1,28 @@
+<div class="home-header">
+  <div class="greetings">
+    <h2>Hello, Dzhansu!</h2>
+  </div>
+  <div class="right-controls">
+    <div class="search">
+      <mat-form-field appearance="fill" class="search-field">
+        <mat-label style="color: #9aa0ac">Search</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input
+          matInput
+          placeholder="Search devices..."
+          (keyup.enter)="onSearch(searchInput.value)"
+          #searchInput
+          style="color: white"
+        />
+      </mat-form-field>
+    </div>
+    <div class="topbar-icons">
+      <button mat-icon-button>
+        <mat-icon>person</mat-icon>
+      </button>
+      <button mat-icon-button>
+        <mat-icon>settings</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

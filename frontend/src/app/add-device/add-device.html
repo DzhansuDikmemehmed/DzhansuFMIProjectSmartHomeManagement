@@ -1,0 +1,77 @@
+<h2>Add New Device</h2>
+
+<form [formGroup]="form">
+  <mat-form-field appearance="fill">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Device Type</mat-label>
+    <mat-select formControlName="deviceType">
+      @for (t of deviceTypes; track t) {
+      <mat-option [value]="t">{{ t }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Manufacturer</mat-label>
+    <input matInput formControlName="manufacturer" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Status</mat-label>
+    <mat-select formControlName="deviceStatus">
+      @for (s of statuses; track s) {
+      <mat-option [value]="s">{{ s }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Location</mat-label>
+    <mat-select formControlName="locationId">
+      <mat-option [value]="null">None</mat-option>
+      @for (loc of allLocations; track loc.locationId) {
+      <mat-option [value]="loc.locationId">{{ loc.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Groups</mat-label>
+    <mat-select formControlName="groupIds" multiple>
+      @for (grp of allGroups; track grp.id) {
+      <mat-option [value]="grp.id">{{ grp.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Firmware Version</mat-label>
+    <input matInput formControlName="firmwareVersion" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>IP Address</mat-label>
+    <input matInput formControlName="ipAddress" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>MAC Address</mat-label>
+    <input matInput formControlName="macAddress" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Installation Date</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="installationDate" />
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <div class="actions">
+    <button mat-button (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" (click)="save()">Save</button>
+  </div>
+</form>

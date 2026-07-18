@@ -1,0 +1,46 @@
+form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 20px; 
+}
+
+.actions {
+  grid-column: span 2; 
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+mat-label,
+.mat-mdc-input-element,
+.mat-mdc-select-value {
+  color: white !important;
+}
+
+
+
+.mat-mdc-input-element {
+  color: white !important; 
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background: rgba(255, 255, 255, 0.08); 
+}
+
+.mdc-text-field--filled .mdc-line-ripple {
+  background-color: white !important; 
+}
+
+.mat-mdc-select-value,
+.mat-mdc-select-min-line {
+  color: white !important;
+}
+
+.mat-mdc-select-arrow {
+  color: white !important;
+}
+
+.mat-mdc-form-field-icon-suffix button {
+  color: white !important;
+}
+

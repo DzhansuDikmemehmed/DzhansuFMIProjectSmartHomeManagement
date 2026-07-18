@@ -1,0 +1,22 @@
+<div class="hero">
+  <div class="hero-left">
+    <h1>Welcome to Your Smart Home</h1>
+    <p>
+      Control and monitor all your smart devices from one intuitive dashboard. Secure, fast, and
+      easy to use.
+    </p>
+
+    <div class="hero-buttons">
+      @if(!(isLoggedIn$ | async)) {
+      <button matButton routerLink="/auth/login">Login</button>
+      <button matButton routerLink="/auth/register">Get started</button>
+      } @else {
+      <button matButton (click)="logout()">Logout</button>
+      }
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="assets/smart-home.jpg" alt="Smart Home" />
+  </div>
+</div>

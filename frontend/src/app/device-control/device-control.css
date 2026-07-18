@@ -1,0 +1,47 @@
+.control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  color: white;
+}
+
+.power-icon {
+  color: #1380EF; 
+  font-size: 28px;
+}
+
+.device-toggle {
+  --mdc-switch-selected-handle-color: #102E4A;
+  --mdc-switch-selected-track-color: #102E4A;
+  --mdc-switch-unselected-track-color: #102E4A;
+}
+
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.action-btn {
+  background: #233749;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.action-btn-delete{
+background-color: #271D26;
+color: #F01C1C;
+display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.action-btn mat-icon {
+  color: white;
+}

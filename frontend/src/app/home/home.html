@@ -1,0 +1,60 @@
+<app-topbar></app-topbar>
+<app-quick-actions></app-quick-actions>
+<div class="container">
+  @if(groups().length === 0) {
+  <p>No device groups found</p>
+  } @else { @for ( group of groups(); track group.id) {
+  <div class="group-container">
+    <h2>{{ group.name }}</h2>
+
+    @if(group.devices?.length === 0) {
+    <p>No devices in this group</p>
+    } @else {
+    <div class="devices-row">
+      @for ( device of group.devices; track device.id) {
+      <div class="device-card" [class]="device.deviceStatus.toLowerCase()">
+        <mat-icon class="device-type-icon" [class]="getIconStatusClass(device)">
+          {{ getDeviceIcon(device.deviceType) }}
+        </mat-icon>
+        <div class="device-name">{{ device.name }}</div>
+        <div class="device-status" [class]="device.deviceStatus.toLowerCase()">
+          {{ device.deviceStatus }}
+        </div>
+
+        @if((device.deviceStatus === 'ACTIVE' || device.deviceStatus === 'INACTIVE') &&
+        device.deviceType !== 'SPEAKER') {
+        <mat-slide-toggle
+          [checked]="device.deviceStatus === 'ACTIVE'"
+          (change)="toggleDevice(device)"
+          [disabled]="!authService.isAdmin()"
+          matTooltip="Admin access required"
+        >
+        </mat-slide-toggle>
+        } @if(device.deviceType === 'SPEAKER') {
+        <div class="speaker-controls">
+          @if(device.deviceStatus === 'INACTIVE'){
+          <button
+            mat-icon-button
+            (click)="playSpeaker(device)"
+            [disabled]="isDisabled(device) || !authService.isAdmin()"
+          >
+            <mat-icon>play_circle_filled</mat-icon>
+          </button>
+          } @if(device.deviceStatus === 'ACTIVE'){
+          <button
+            mat-icon-button
+            (click)="pauseSpeaker(device)"
+            [disabled]="isDisabled(device) || !authService.isAdmin()"
+          >
+            <mat-icon>pause_circle_outline</mat-icon>
+          </button>
+          }
+        </div>
+        }
+      </div>
+      }
+    </div>
+    }
+  </div>
+  } }
+</div>

@@ -1,0 +1,49 @@
+<app-device-details-topbar [device]="device"></app-device-details-topbar>
+<app-device-control [device]="device"></app-device-control>
+<h2>Details</h2>
+<div class="device-details">
+  <div class="device-information">
+    <h3>Device information</h3>
+    @if(device){
+    <p><strong>Name: </strong>{{ device.name }}</p>
+    <p><strong>Type: </strong>{{ device.deviceType }}</p>
+    <p><strong>Device ID: </strong>{{ device.id }}</p>
+    <p><strong>Manufacturer: </strong>{{ device.manufacturer }}</p>
+    <p><strong>Instalation Date: </strong>{{ device.installationDate }}</p>
+    }
+  </div>
+  <div class="network">
+    <h3>Network and firmware</h3>
+    @if(device){
+    <p>
+      <strong>Status: </strong>
+      <span
+        class="status"
+        [class.active]="device!.deviceStatus === 'ACTIVE'"
+        [class.inactive]="device!.deviceStatus === 'INACTIVE'"
+        [class.online]="device!.deviceStatus === 'ONLINE'"
+        [class.offline]="device!.deviceStatus === 'OFFLINE'"
+        [class.maintenace]="device!.deviceStatus === 'MAINTENANCE'"
+      >
+        {{ device.deviceStatus }}</span
+      >
+    </p>
+    <p><strong>Firmware version: </strong>{{ device.firmwareVersion }}</p>
+    <p><strong>IP address: </strong>{{ device.ipAddress }}</p>
+    <p><strong>MAC address: </strong>{{ device.macAddress }}</p>
+    }
+  </div>
+  <div class="location-groups">
+    <h3>Location & Groups</h3>
+    @if(device){
+    <p><strong>Location: </strong>{{ device.locationName }}</p>
+    <p><strong>Assigned Groups: </strong></p>
+    @if(device){
+    <ul class="group-list">
+      @for(group of device.groupNames; track group){
+      <li class="group-badge">{{ group }}</li>
+      }
+    </ul>
+    } }
+  </div>
+</div>

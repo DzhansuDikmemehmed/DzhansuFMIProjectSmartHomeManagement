@@ -1,0 +1,39 @@
+<div class="search-wrapper">
+  <mat-form-field appearance="outline" class="search-full">
+    <mat-icon matPrefix>search</mat-icon>
+    <input
+      matInput
+      placeholder="Search devices by name, ID or manufacturer..."
+      style="color: #ffffff"
+      [value]="filterService.search()"
+      (keydown.enter)="onSearchEnter($event)"
+    />
+  </mat-form-field>
+</div>
+<div class="filters-row">
+  <mat-form-field appearance="outline" class="device-type-select">
+    <mat-label style="color: white">Device Type</mat-label>
+    <mat-select
+      [value]="filterService.deviceType()"
+      (valueChange)="filterService.deviceType.set($event)"
+      style="color: white"
+    >
+      @for(type of deviceTypes; track type){
+      <mat-option [value]="type">{{ type }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="device-type-select">
+    <mat-label style="color: #ffffff">Status</mat-label>
+    <mat-select
+      [value]="filterService.deviceStatus()"
+      (valueChange)="filterService.deviceStatus.set($event)"
+      style="color: white"
+    >
+      @for(status of deviceStatuses; track status){
+      <mat-option [value]="status">{{ status }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <button class="clear-filters-btn" (click)="clearFilters()">Clear Filters</button>
+</div>

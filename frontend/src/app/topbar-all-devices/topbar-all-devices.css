@@ -1,0 +1,27 @@
+.all-devices-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px #9AA0AC solid;
+  padding: 10px;
+}
+
+.all-devices-header .right-controls button {
+  background-color: #1380EF;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.all-devices-header .right-controls button mat-icon {
+  color: #ffffff;
+}
+
+.all-devices-header .all-devices p {
+  color: #797979;
+}

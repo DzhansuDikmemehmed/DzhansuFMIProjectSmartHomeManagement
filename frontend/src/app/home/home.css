@@ -1,0 +1,110 @@
+.container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.group-container {
+  margin-bottom: 30px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 20px;
+}
+
+.group-name {
+  margin-bottom: 10px;
+}
+
+.devices-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.device-card {
+  position: relative;
+  width: 150px;
+  padding: 20px 10px 10px 10px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #111A22;
+}
+
+.device-card .device-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.device-card .device-status {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.device-card .device-status.active { color:  #2F944E; }
+.device-card .device-status.inactive { color:  red; }
+.device-card .device-status.maintenance { color:  #797979; }
+.device-card .device-status.offline { color:  red; }
+.device-card .device-status.online { color:  #2F944E; }
+
+
+
+.device-card.active { border-left: 4px solid green; }
+.device-card.inactive { border-left: 4px solid red; }
+.device-card.maintenance { border-left: 4px solid #797979; }
+.device-card.offline { border-left: 4px solid red; }
+.device-card.online { border-left: 4px solid green; }
+
+.device-type-icon {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 20px;
+  color: #555;
+}
+
+.speaker-controls {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.empty-message {
+  font-style: italic;
+  color: #777;
+}
+
+.speaker-controls {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+  
+}
+
+.speaker-controls button[disabled] mat-icon {
+  opacity: 0.3;
+}
+.device-type-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 22px;
+  color: #444;
+  padding: 6px;
+  border-radius: 8px;
+  z-index: 5;
+}
+
+.icon-active {
+  color: #1380EF;            
+  background-color: #102E4A; 
+}
+
+.icon-inactive {
+  color: #797979;
+  background-color: #111A22;
+}
+
+mat-icon{
+  color: #1380EF;
+}
