@@ -1,10 +1,10 @@
-# Smart Home Device Management System — Backend
+# Smart Home Device Management System - Backend
 
 
 A RESTful backend for managing, monitoring, and automating smart home devices: device registration and status tracking, device groups, automation rules (conditions/actions), usage statistics, and JWT/OAuth2-based authentication with role-based access control.
 
 
-The repository also contains an Angular frontend, but this README covers the **backend only** — the backend is the subject under test and evaluation for the diploma thesis. It is built with Java and Spring Boot and exposes a documented REST API (see [API Documentation](#api-documentation)).
+The repository also contains an Angular frontend, but this README covers the **backend only** - the backend is the subject under test and evaluation for the diploma thesis. It is built with Java and Spring Boot and exposes a documented REST API (see [API Documentation](#api-documentation)).
 
 
 ---
