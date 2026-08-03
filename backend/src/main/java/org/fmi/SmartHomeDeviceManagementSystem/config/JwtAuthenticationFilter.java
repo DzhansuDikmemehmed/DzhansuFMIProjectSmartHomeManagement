@@ -1,5 +1,6 @@
 package org.fmi.SmartHomeDeviceManagementSystem.config;
 
+
 import org.fmi.SmartHomeDeviceManagementSystem.services.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -23,6 +24,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     public static final String ACCESS_TOKEN = "access_token";
 
+    private static final String AUTHORIZATION_HEADER = "Authorization";
+
+    private static final String BEARER_PREFIX = "Bearer ";
+
     private final JwtService jwtService;
 
     private final UserDetailsService userDetailsService;
@@ -35,7 +40,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String jwt = null;
         final String userEmail;
 
-        jwt = extractJwtFromCookies(request, jwt);
+        jwt = extractJwtFromAuthorizationHeader(request);
+        if (jwt == null) {
+            jwt = extractJwtFromCookies(request, jwt);
+        }
         if (jwt != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             userEmail = jwtService.extractUsername(jwt);
             UserDetails userDetails = this.userDetailsService.loadUserByUsername(userEmail);
@@ -64,5 +72,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         }
         return jwt;
+    }
+
+    private String extractJwtFromAuthorizationHeader(HttpServletRequest request) {
+        String authHeader = request.getHeader(AUTHORIZATION_HEADER);
+        if (authHeader != null && authHeader.startsWith(BEARER_PREFIX)) {
+            return authHeader.substring(BEARER_PREFIX.length());
+        }
+        return null;
     }
 }

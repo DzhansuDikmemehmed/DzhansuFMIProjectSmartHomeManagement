@@ -54,6 +54,48 @@ git clone https://github.com/DzhansuDikmemehmed/DzhansuFMIProjectSmartHomeManage
 
 Open the `backend` folder as the project root in IntelliJ IDEA (`File → Open` → select `backend`).
 
+## Running Locally (without Docker)
+
+1. **Start PostgreSQL** (local install, or via Docker):
+ ```bash
+ docker run \
+   -e POSTGRES_USER=postgres \
+   -e POSTGRES_PASSWORD=postgres \
+   -e POSTGRES_DB=smart_home \
+   -p 5432:5432 \
+   -d postgres
+ ```
+
+2. **Build and run the backend:**
+ ```bash
+ cd backend
+ mvn clean package -DskipTests
+ mvn spring-boot:run
+ ```
+
+The API will be available at `http://localhost:8080`. There is no controller mapped to `/`, and it isn't in the security allow-list, so opening `http://localhost:8080` directly in a browser returns a `401 Whitelabel Error Page` - this is expected. To confirm the backend is up and to try out endpoints, use the Swagger UI instead:
+
+```
+http://localhost:8080/swagger-ui/index.html
+```
+
+### Trying Out Endpoints in Swagger
+
+A default admin account is seeded automatically on first startup (see `AdminInitializer`):
+
+- **Email:** `admin@admin.com`
+- **Password:** `admin123`
+
+To call protected endpoints from Swagger:
+
+1. Execute `POST /auth/login` with the admin credentials (or your own registered user) via "Try it out". This does two things at once:
+- The server sets an `access_token` (and `refresh_token`) cookie on the response - the browser stores this automatically, and Swagger UI (served from the same origin) will send it with every subsequent request from then on. **No further action is needed** for this - you can immediately call other endpoints and they will already be authenticated via this cookie.
+- The response body also returns the same JWT as plain text (the `token` field), for cases where you don't want to rely on the cookie.
+
+2. **The "Authorize" button (padlock icon) is a separate, optional mechanism** - it does not read the cookie and is not required after logging in. It lets you manually paste a JWT (copied from the login response body) so Swagger UI attaches it as an `Authorization: Bearer <token>` header to every request. This exists to document/test the Bearer-token auth path that non-browser API clients (mobile apps, other services, `curl`/Postman) rely on, since they don't have a browser cookie jar. If a `Bearer` header is present, the backend prioritizes it over the cookie (see `JwtAuthenticationFilter`); otherwise it falls back to the cookie.
+
+3. **Logging out:** clicking "Logout" inside the Authorize dialog only clears the token Swagger UI is holding in memory - it does not call the backend and does not affect the cookie. To actually invalidate the session (clear the cookies), execute `POST /auth/logout` via "Try it out" instead.
+
 ---
 
 ## Configuration
@@ -88,38 +130,16 @@ For local development, the committed defaults work out of the box against a loca
 - Authorized redirect URI: must exactly match the `GOOGLE_REDIRECT_URI` property, e.g. `http://localhost:8080/auth/google/callback`
 4. Copy the generated **Client ID** and **Client Secret**.
 5. Provide them as environment variables (do **not** put real secrets in `application.properties`):
-  ```bash
-  export GOOGLE_CLIENT_ID=your_client_id
-  export GOOGLE_CLIENT_SECRET=your_client_secret
-  ```
+ ```bash
+ export GOOGLE_CLIENT_ID=your_client_id
+ export GOOGLE_CLIENT_SECRET=your_client_secret
+ ```
 In IntelliJ, set them under the Run Configuration's Environment Variables instead. In Docker/Docker Compose, pass them via `-e` or the `environment:` section.
 6. The backend exchanges the code at `GET /auth/google/callback?code={code}` (`AuthenticationController`) for a Google token and logs the user in. This endpoint expects the `code` returned by Google after the frontend/browser completes the Google OAuth consent redirect — it's not something you can call standalone with an arbitrary value.
 
 
 ---
 
-## Running Locally (without Docker)
-
-1. **Start PostgreSQL** (local install, or via Docker):
-  ```bash
-  docker run \
-    -e POSTGRES_USER=postgres \
-    -e POSTGRES_PASSWORD=postgres \
-    -e POSTGRES_DB=smart_home \
-    -p 5432:5432 \
-    -d postgres
-  ```
-
-2. **Build and run the backend:**
-  ```bash
-  cd backend
-  mvn clean package -DskipTests
-  mvn spring-boot:run
-  ```
-
-The API will be available at `http://localhost:8080`.
-
----
 
 ## Docker Support
 

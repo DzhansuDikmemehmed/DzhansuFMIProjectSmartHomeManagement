@@ -1,8 +1,11 @@
 package org.fmi.SmartHomeDeviceManagementSystem.config;
 
 
+
+
 import org.fmi.SmartHomeDeviceManagementSystem.entities.Role;
 import org.fmi.SmartHomeDeviceManagementSystem.entities.User;
+import org.fmi.SmartHomeDeviceManagementSystem.entities.enums.RoleType;
 import org.fmi.SmartHomeDeviceManagementSystem.repositories.RoleRepository;
 import org.fmi.SmartHomeDeviceManagementSystem.repositories.UserRepository;
 import org.fmi.SmartHomeDeviceManagementSystem.services.exceptions.UserRoleNotFoundException;
@@ -12,12 +15,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-
 import java.util.Set;
 
-
 import static org.fmi.SmartHomeDeviceManagementSystem.entities.enums.RoleType.ROLE_ADMIN;
-
 
 /**
  * Runs after {@link RoleInitializer}, which must seed {@code ROLE_ADMIN} first.
@@ -27,11 +27,9 @@ import static org.fmi.SmartHomeDeviceManagementSystem.entities.enums.RoleType.RO
 @Order(2)
 public class AdminInitializer implements CommandLineRunner {
 
-
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final RoleRepository roleRepository;
-
 
     @Override
     public void run(String... args) throws Exception {
@@ -39,9 +37,8 @@ public class AdminInitializer implements CommandLineRunner {
         createAdmin();
     }
 
-
     private void createAdmin() {
-        Role adminRole = getAdminRole();
+        Role adminRole = getRole(ROLE_ADMIN);
         User admin = new User();
         admin.setFirstName("System");
         admin.setLastName("Administrator");
@@ -51,12 +48,10 @@ public class AdminInitializer implements CommandLineRunner {
         userRepository.save(admin);
     }
 
-
-    private Role getAdminRole() {
-        return roleRepository.findByName(ROLE_ADMIN)
-                .orElseThrow(() -> new UserRoleNotFoundException("ROLE_ADMIN not found"));
+    private Role getRole(RoleType roleType) {
+        return roleRepository.findByName(roleType)
+                .orElseThrow(() -> new UserRoleNotFoundException(roleType + " not found"));
     }
-
 
     private boolean adminAlreadyExists() {
         return userRepository.existsByRoles_name(ROLE_ADMIN);
