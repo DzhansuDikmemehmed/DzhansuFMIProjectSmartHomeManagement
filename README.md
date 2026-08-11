@@ -27,7 +27,7 @@ This backend is the practical implementation accompanying the following diploma 
 - Java 21
 - Spring Boot 3.5.4
 - Spring Data JPA / Hibernate
-- Spring Security — JWT (access + refresh tokens) and Google OAuth2 login
+- Spring Security - JWT (access + refresh tokens) and Google OAuth2 login
 - PostgreSQL (runtime), H2 + Testcontainers (tests)
 - MapStruct, Lombok
 - springdoc-openapi (Swagger UI)
