@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Configuration;
         info = @Info(
                 contact = @Contact(
                         name = "Dzhansu Dikmemehmed",
-                        email = "dzhansudikmemehmed@deltasource.eu"
+                        email = "stu2201561009@uni-plovdiv.bg"
                 ),
                 description = "Api for managing smart home device system.",
                 title = "Smart home device management system API",
