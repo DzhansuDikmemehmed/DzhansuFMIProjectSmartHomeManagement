@@ -117,7 +117,7 @@ The backend reads its configuration from `src/main/resources/application.propert
 
 For local development, the committed defaults work out of the box against a local PostgreSQL instance. For anything beyond local development, override `jwt.secret` and the datasource credentials via environment variables rather than committing real secrets.
 
-`GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` default to an empty string if not set, so the application starts without them — but Google Sign-In will fail until both are provided as environment variables with real values from the Google Cloud Console.
+`GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` default to an empty string if not set, so the application starts without them - but Google Sign-In will fail until both are provided as environment variables with real values from the Google Cloud Console.
 
 
 ### Setting Up Google OAuth Credentials (for testing Google Sign-In)
@@ -135,7 +135,7 @@ For local development, the committed defaults work out of the box against a loca
  export GOOGLE_CLIENT_SECRET=your_client_secret
  ```
 In IntelliJ, set them under the Run Configuration's Environment Variables instead. In Docker/Docker Compose, pass them via `-e` or the `environment:` section.
-6. The backend exchanges the code at `GET /auth/google/callback?code={code}` (`AuthenticationController`) for a Google token and logs the user in. This endpoint expects the `code` returned by Google after the frontend/browser completes the Google OAuth consent redirect — it's not something you can call standalone with an arbitrary value.
+6. The backend exchanges the code at `GET /auth/google/callback?code={code}` (`AuthenticationController`) for a Google token and logs the user in. This endpoint expects the `code` returned by Google after the frontend/browser completes the Google OAuth consent redirect - it's not something you can call standalone with an arbitrary value.
 
 
 ---
